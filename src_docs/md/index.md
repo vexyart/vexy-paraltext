@@ -1,4 +1,4 @@
-# vexy-paraltext
+# Paraltext {#vexy-paraltext}
 
 `vexy-paraltext` turns a folder of translated editions of one book into a single TMX translation memory of aligned sentences. You give it the English PDF, the German EPUB and the French DjVu of the same book. It gives you back `book.tmx`, where each translation unit holds one sentence and its counterparts in the other editions.
 

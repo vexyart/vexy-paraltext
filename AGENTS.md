@@ -46,6 +46,7 @@ Landmines you cannot see from the code. Prune a line once the root cause is fixe
 
 ## Tooling (modern-python)
 
+- `./build.sh docs` runs the strict ProperDocs build from `src_docs/mkdocs.yml` into the tracked `docs/` directory. The docs wrapper pins fly-january 0.1.1. Keep `extra.fly.chrome: none` for this unofficial site.
 - `uv` for everything: `uv add` / `uv remove` / `uv sync --all-groups` / `uv run <cmd>`. Never bare `pip`, never `uv pip install`, never activate `.venv` by hand, never edit dependency lists in `pyproject.toml` manually.
 - Layout: `uv init --package`, `src/vexy_paraltext/`, build backend `uv_build`. `requires-python = ">=3.12"`. Commit `uv.lock`.
 - Dev tools live in `[dependency-groups]` (PEP 735), not `[project.optional-dependencies]`: `lint = ["ruff", "ty"]`, `test = ["pytest", "pytest-cov"]`.

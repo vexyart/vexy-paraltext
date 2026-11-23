@@ -32,16 +32,21 @@
     
     
       
-        <title>vexy-paraltext</title>
+        <title>Paraltext</title>
       
     
     
+  
       <link rel="stylesheet" href="assets/stylesheets/main.314bbef5.min.css">
       
         
         <link rel="stylesheet" href="assets/stylesheets/palette.a45159b5.min.css">
       
     
+  <link rel="stylesheet" data-fly-photoswipe href="https://cdn.jsdelivr.net/npm/photoswipe@5.4.4/dist/photoswipe.css"
+      integrity="sha384-IfxC36XL/toUyJ939C73PcgMuRzAZuIzZxE38drsmO5p6jD7ei+Zx/1oA/0l8ysE" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/fly/fly.css?v=24c03d88bb">
+
     
 
     
@@ -65,6 +70,19 @@
 
     
     
+  
+  <script>try{if(sessionStorage.getItem("fly-l2")==="in"){document.documentElement.dataset.flyL2="in";sessionStorage.removeItem("fly-l2")}}catch(e){}</script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,200,0,0&icon_names=arrow_back,arrow_forward,dark_mode,light_mode&display=block">
+  <script>try{document.fonts.load('20px "Material Symbols Outlined"',"arrow_backarrow_forwarddark_modelight_mode").then(function(f){if(f.length)document.documentElement.classList.add("fly-msym")})}catch(e){}</script>
+  <link rel="preconnect" href="https://use.typekit.net" crossorigin>
+  <link rel="preconnect" href="https://p.typekit.net" crossorigin>
+  <link rel="stylesheet" href="https://use.typekit.net/cmv5add.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/cna4jfp.css" data-fly-font>
+  <link rel="stylesheet" href="https://use.typekit.net/wck5koo.css" data-fly-font>
+
   </head>
   
   
@@ -77,7 +95,7 @@
     
     
     
-    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass">
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="indigo" data-md-color-accent="indigo" data-mx-topbar="glass" class="fly-margin-left fly-chrome-none" data-fly-hue="indigo" data-fly-links="accent">
   
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
@@ -98,13 +116,14 @@
     </div>
     
     
+  
       
 
   
 
 <header class="md-header md-header--shadow" data-md-component="header">
   <nav class="md-header__inner md-grid" aria-label="Header">
-    <a href="." title="vexy-paraltext" class="md-header__button md-logo" aria-label="vexy-paraltext" data-md-component="logo">
+    <a href="." title="Paraltext" class="md-header__button md-logo" aria-label="Paraltext" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
@@ -118,7 +137,7 @@
       <div class="md-header__ellipsis">
         <div class="md-header__topic">
           <span class="md-ellipsis">
-            vexy-paraltext
+            Paraltext
           </span>
         </div>
         <div class="md-header__topic" data-md-component="header-topic">
@@ -210,7 +229,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-paraltext
+    GitHub
   </div>
 </a>
       </div>
@@ -219,6 +238,7 @@
   
 </header>
     
+
     <div class="md-container" data-md-component="container">
       
       
@@ -240,13 +260,13 @@
 
 <nav class="md-nav md-nav--primary" aria-label="Navigation" data-md-level="0">
   <label class="md-nav__title" for="__drawer">
-    <a href="." title="vexy-paraltext" class="md-nav__button md-logo" aria-label="vexy-paraltext" data-md-component="logo">
+    <a href="." title="Paraltext" class="md-nav__button md-logo" aria-label="Paraltext" data-md-component="logo">
       
   
   <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
 
     </a>
-    vexy-paraltext
+    Paraltext
   </label>
   
     <div class="md-nav__source">
@@ -256,7 +276,7 @@
     <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M439.6 236.1 244 40.5c-5.4-5.5-12.8-8.5-20.4-8.5s-15 3-20.4 8.4L162.5 81l51.5 51.5c27.1-9.1 52.7 16.8 43.4 43.7l49.7 49.7c34.2-11.8 61.2 31 35.5 56.7-26.5 26.5-70.2-2.9-56-37.3L240.3 199v121.9c25.3 12.5 22.3 41.8 9.1 55-6.4 6.4-15.2 10.1-24.3 10.1s-17.8-3.6-24.3-10.1c-17.6-17.6-11.1-46.9 11.2-56v-123c-20.8-8.5-24.6-30.7-18.6-45L142.6 101 8.5 235.1C3 240.6 0 247.9 0 255.5s3 15 8.5 20.4l195.6 195.7c5.4 5.4 12.7 8.4 20.4 8.4s15-3 20.4-8.4l194.7-194.7c5.4-5.4 8.4-12.8 8.4-20.4s-3-15-8.4-20.4"/></svg>
   </div>
   <div class="md-source__repository">
-    vexyart/vexy-paraltext
+    GitHub
   </div>
 </a>
     </div>
@@ -267,13 +287,13 @@
       
   
   
+  
     
   
   
   
     <li class="md-nav__item md-nav__item--active">
       
-      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
       
       
         
@@ -283,7 +303,7 @@
           
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Home">
     
   
     Home
@@ -301,7 +321,7 @@
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Home">
     
   
     Home
@@ -320,12 +340,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Paraltext
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -387,12 +409,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="installation/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Installation">
     
   
     Installation
@@ -414,12 +437,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="quickstart/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Quickstart">
     
   
     Quickstart
@@ -441,12 +465,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="cli/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Command line">
     
   
     Command line
@@ -468,12 +493,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="configuration/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Configuration">
     
   
     Configuration
@@ -495,12 +521,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="how-it-works/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="How it works">
     
   
     How it works
@@ -522,12 +549,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="models/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Embedding models">
     
   
     Embedding models
@@ -549,12 +577,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="output/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="TMX output">
     
   
     TMX output
@@ -576,12 +605,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="troubleshooting/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Troubleshooting">
     
   
     Troubleshooting
@@ -603,12 +633,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="development/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Development">
     
   
     Development
@@ -630,12 +661,13 @@
   
   
   
+  
     <li class="md-nav__item">
       <a href="topics/" class="md-nav__link">
         
   
   
-  <span class="md-ellipsis">
+  <span class="md-ellipsis" title="Topics">
     
   
     Topics
@@ -668,12 +700,14 @@
   
   
   
+  
+    
     
   
   
     <label class="md-nav__title" for="__toc">
       <span class="md-nav__icon md-icon"></span>
-      Table of contents
+      Paraltext
     </label>
     <ul class="md-nav__list" data-md-component="toc">
       
@@ -739,10 +773,10 @@
   
 
 
-<h1 id="vexy-paraltext">vexy-paraltext<a class="headerlink" href="#vexy-paraltext" title="Permanent link">&para;</a></h1>
+<h1 id="vexy-paraltext">Paraltext<a aria-label="Permanent link" class="headerlink" href="#vexy-paraltext" title="Permanent link">&para;</a></h1>
 <p><code>vexy-paraltext</code> turns a folder of translated editions of one book into a single TMX translation memory of aligned sentences. You give it the English PDF, the German EPUB and the French DjVu of the same book. It gives you back <code>book.tmx</code>, where each translation unit holds one sentence and its counterparts in the other editions.</p>
 <p>The tool runs locally. Text extraction uses command-line converters, sentence vectors come from local GGUF embedding models run through llama.cpp, and an optional clean-up pass talks to a local LLM served by LM Studio.</p>
-<h2 id="what-goes-in-what-comes-out">What goes in, what comes out<a class="headerlink" href="#what-goes-in-what-comes-out" title="Permanent link">&para;</a></h2>
+<h2 id="what-goes-in-what-comes-out">What goes in, what comes out<a aria-label="Permanent link" class="headerlink" href="#what-goes-in-what-comes-out" title="Permanent link">&para;</a></h2>
 <p>A book folder holds one subfolder per language, named with the language code. Each subfolder holds one edition:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>book/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  en/Book.pdf
@@ -760,7 +794,7 @@
 <a id="__codelineno-1-8" name="__codelineno-1-8" href="#__codelineno-1-8"></a>  book.tmx              stage 4: the translation memory
 </code></pre></div>
 <p>The TMX file is named after the book folder: <code>book/</code> produces <code>book/book.tmx</code>.</p>
-<h2 id="which-sentences-end-up-in-the-tmx">Which sentences end up in the TMX<a class="headerlink" href="#which-sentences-end-up-in-the-tmx" title="Permanent link">&para;</a></h2>
+<h2 id="which-sentences-end-up-in-the-tmx">Which sentences end up in the TMX<a aria-label="Permanent link" class="headerlink" href="#which-sentences-end-up-in-the-tmx" title="Permanent link">&para;</a></h2>
 <p>One edition is the pivot (English by default). A translation unit is written when a pivot sentence aligns in at least <code>min_langs</code> editions, counting the pivot itself. The default is <code>min_langs = 2</code>.</p>
 <p>Follow one example through. The English edition has sentences A, B and C. The German edition has A, B and C. The French edition has only A and C. With the default setting, the TMX contains:</p>
 <ul>
@@ -769,7 +803,7 @@
 <li>C in English, German and French</li>
 </ul>
 <p>Sentences with no counterpart in any other edition are dropped. Units are never padded with empty segments. Raise <code>min_langs</code> to require more editions per unit.</p>
-<h2 id="the-four-stages">The four stages<a class="headerlink" href="#the-four-stages" title="Permanent link">&para;</a></h2>
+<h2 id="the-four-stages">The four stages<a aria-label="Permanent link" class="headerlink" href="#the-four-stages" title="Permanent link">&para;</a></h2>
 <table>
 <thead>
 <tr>
@@ -807,7 +841,7 @@
 </tbody>
 </table>
 <p><code>run</code> chains all four. Each stage reuses what the previous run left on disk, so a second run only redoes work whose inputs changed. See <a href="how-it-works/">How it works</a> for what happens inside each stage.</p>
-<h2 id="where-to-go-next">Where to go next<a class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
+<h2 id="where-to-go-next">Where to go next<a aria-label="Permanent link" class="headerlink" href="#where-to-go-next" title="Permanent link">&para;</a></h2>
 <ul>
 <li><a href="installation/">Installation</a>: the package and the external converters.</li>
 <li><a href="quickstart/">Quickstart</a>: build your first TMX.</li>
@@ -873,6 +907,7 @@
 </div>
       </main>
       
+  
         <footer class="md-footer">
   
     
@@ -880,18 +915,11 @@
       <nav class="md-footer__inner md-grid" aria-label="Footer" >
         
         
-          
           <a href="installation/" class="md-footer__link md-footer__link--next" aria-label="Next: Installation">
             <div class="md-footer__title">
-              <span class="md-footer__direction">
-                Next
-              </span>
-              <div class="md-ellipsis">
-                Installation
-              </div>
+              <div class="md-ellipsis">Installation</div>
             </div>
-            <div class="md-footer__button md-icon">
-              
+            <div class="md-footer__button md-icon fly-arrow fly-arrow--forward" aria-hidden="true">
               <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M4 11v2h12l-5.5 5.5 1.42 1.42L19.84 12l-7.92-7.92L10.5 5.5 16 11z"/></svg>
             </div>
           </a>
@@ -899,22 +927,10 @@
       </nav>
     
   
-  <div class="md-footer-meta md-typeset">
-    <div class="md-footer-meta__inner md-grid">
-      <div class="md-copyright">
   
-  
-    Made with
-    <a href="https://jaywhj.github.io/mkdocs-materialx/" target="_blank" rel="noopener">
-      MaterialX
-    </a>
-  
-</div>
-      
-    </div>
-  </div>
 </footer>
       
+
     </div>
     <div class="md-dialog" data-md-component="dialog">
       <div class="md-dialog__inner md-typeset"></div>
@@ -927,8 +943,12 @@
       <script id="__config" type="application/json">{"annotate": null, "base": ".", "code": null, "features": ["navigation.sections", "navigation.top", "navigation.footer", "toc.follow", "search.highlight", "content.code.copy", "content.code.annotate"], "search": "assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copied to clipboard", "clipboard.copy": "Copy to clipboard", "code.collapse": "Collapse", "code.download": "Download", "code.expand": "Expand remaining # lines", "code.select": "Toggle line selection", "search.result.more.one": "1 more on this page", "search.result.more.other": "# more on this page", "search.result.none": "No matching documents", "search.result.one": "1 matching document", "search.result.other": "# matching documents", "search.result.placeholder": "Type to start searching", "search.result.term.missing": "Missing", "select.version": "Select version"}, "version": null}</script>
     
     
+  
       <script src="assets/javascripts/bundle.fc193f93.min.js"></script>
       
     
+  <script src="assets/fly/fly-bridge.js?v=86c9984233"></script>
+  <script type="module" src="assets/fly/fly.js?v=f51ac22526"></script>
+
   </body>
 </html>

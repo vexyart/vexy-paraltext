@@ -85,9 +85,11 @@ uv run scripts/compare_models.py BOOK 2000                        # jina vs gemm
 
 ```bash
 ./build.sh            # docs (src_docs/md -> docs/) and package (dist/), twine-checked
-./build.sh docs       # documentation only
+./build.sh docs       # strict documentation build from src_docs/mkdocs.yml into docs/
 ./build.sh package    # package only
 ./publish.sh          # gitnextver commits, tags vX.Y.Z and pushes; then build and uv publish
 ```
+
+The documentation uses the fly-january 0.1.1 theme with company chrome disabled.
 
 `publish.sh` includes **all non-ignored working-tree changes** in the release commit; review `git status` first. See [RELEASING.md](RELEASING.md) for credentials, the gated `scripts/release.py` helper and private-data exclusions.
