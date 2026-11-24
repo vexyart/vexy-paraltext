@@ -90,6 +90,6 @@ uv run scripts/compare_models.py BOOK 2000                        # jina vs gemm
 ./publish.sh          # dispatch the next patch release from the remote default branch
 ```
 
-The documentation uses the fly-january 0.2.1 theme with company chrome disabled.
+The documentation uses fly-january 0.3.0 or later with company chrome disabled.
 
 Push the release changes before running `./publish.sh`. GitHub Actions builds the tagged wheel and source archive and uploads them to PyPI through Trusted Publishing. [Release instructions](RELEASING.md)

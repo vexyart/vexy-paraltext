@@ -6,6 +6,7 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
+- Documentation builds now use fly-january 0.3.0 or later.
 - Site now uses the fly-january 0.2.1 theme (chrome: none).
 - The gated release helper now hands PyPI uploads to GitHub Actions. The PyPI owner must configure a trusted publisher for `vexyart/vexy-paraltext`, workflow `release.yml`, environment `pypi`.
 - Issue 301 completed the shared uubed inference and vector-cache integration. The final check in `0be98ce` passed 112 tests and produced 63 FontExplorer units at both float32 and int8 precision, with 62 identical alignments.

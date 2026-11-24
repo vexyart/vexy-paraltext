@@ -73,7 +73,7 @@ The package build uses `uv build --no-sources`, so local editable source paths n
 
 ## Documentation
 
-ProperDocs builds `src_docs/md/` into `docs/` using fly-january 0.2.1 with `chrome: none`. GitHub Pages serves the result at <https://vexy.dev/vexy-paraltext/>.
+ProperDocs builds `src_docs/md/` into `docs/` using fly-january 0.3.0 or later with `chrome: none`. GitHub Pages serves the result at <https://vexy.dev/vexy-paraltext/>.
 
 ```bash
 src_docs/build.sh         # strict build into docs/
