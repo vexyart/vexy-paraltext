@@ -101,3 +101,4 @@ packages = ["src/vexy_paraltext"]
 
 [tool.hatch.build.targets.sdist]
 only-include = ["src/vexy_paraltext", "tests", "README.md", "LICENSE"]
+exclude = ["tests/test_publishing.py"]  # Exercises the checkout-only release helper.

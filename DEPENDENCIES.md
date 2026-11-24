@@ -20,7 +20,7 @@ Dependency groups: `lint` (ruff, ty), `test` (pytest, pytest-cov), `ocr` (doclin
 
 External tools: `markit` (npm `@shiftlabs/markit`) for PDF to markdown; `~/bin/epub2md.py` for EPUB.
 
-Rejected in the bake-off (see WORK.md): pymupdf4llm (OCRs every image page, 50x slower), liteparse (spatial layout text, columns side by side), anydoc (interleaves columns, no OCR), docling as default (40 min per book), marker (worker crash), mineru (not run: multi-GB model download for a task markit solves in 2 s).
+Rejected in the [converter bake-off](https://github.com/vexyart/vexy-paraltext/blob/0be98ce4654a150251f4fc14154c1c943427f655/WORK.md#pdf-to-markdown-bake-off): pymupdf4llm (OCRs every image page, 50x slower), liteparse (spatial layout text, columns side by side), anydoc (interleaves columns, no OCR), docling as default (40 min per book), marker (worker crash), mineru (not run: multi-GB model download for a task markit solves in 2 s).
 
 
 ## Issue 301 optional runtimes

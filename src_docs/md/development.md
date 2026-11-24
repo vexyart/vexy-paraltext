@@ -84,22 +84,8 @@ Do not edit `docs/` by hand; the next build replaces it. The `Docs` workflow reb
 
 ## Release
 
-Prerequisites: review `git status` and `git diff`, because the release commits every pending change; push access to `origin`, and a PyPI credential for `uv publish`, such as `UV_PUBLISH_TOKEN` in the environment.
+Run `./test.sh` and push the intended commit to the default branch. With an authenticated GitHub CLI, run `./publish.sh` for the next patch or pass an explicit tag such as `./publish.sh v1.4.0`.
 
-1. Run the tests:
+The Release workflow creates the requested tag if needed, builds the wheel and source archive from it, and attaches both to the GitHub release. Its `pypi` job uploads those artifacts through PyPI Trusted Publishing. A version tag pushed directly also starts this workflow.
 
-    ```bash
-    ./test.sh
-    ```
-
-2. Publish:
-
-    ```bash
-    ./publish.sh
-    ```
-
-    `gitnextver` commits all pending changes, tags the next `vX.Y.Z` and pushes. The script then builds the package from that tag with `./build.sh package` and uploads `dist/*` with `uv publish`.
-
-`publish.sh` stops if `HEAD` carries no `vX.Y.Z` tag afterwards; `gitnextver` only tags when there is something to commit.
-
-The older gated release helper, `scripts/release.py`, is still in the repository. It runs the tests, builds in a disposable copy, verifies archive contents and supports `--dry-run`, `--resume vX.Y.Z` and `--bump`. Run it with `uv run --no-project --script scripts/release.py --dry-run`. See `RELEASING.md`.
+For a local preview, run `uv run --no-project --script scripts/release.py --dry-run`. The helper tests the working tree and builds tagged artifacts in a disposable copy. [Release instructions](https://github.com/vexyart/vexy-paraltext/blob/main/RELEASING.md)

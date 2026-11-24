@@ -959,22 +959,9 @@
 </code></pre></div>
 <p>Do not edit <code>docs/</code> by hand; the next build replaces it. The <code>Docs</code> workflow rebuilds <code>docs/</code> and commits it on every push to <code>main</code> that changes <code>src_docs/</code>.</p>
 <h2 id="release">Release<a aria-label="Permanent link" class="headerlink" href="#release" title="Permanent link">&para;</a></h2>
-<p>Prerequisites: review <code>git status</code> and <code>git diff</code>, because the release commits every pending change; push access to <code>origin</code>, and a PyPI credential for <code>uv publish</code>, such as <code>UV_PUBLISH_TOKEN</code> in the environment.</p>
-<ol>
-<li>
-<p>Run the tests:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>./test.sh
-</code></pre></div>
-</li>
-<li>
-<p>Publish:</p>
-<div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>./publish.sh
-</code></pre></div>
-<p><code>gitnextver</code> commits all pending changes, tags the next <code>vX.Y.Z</code> and pushes. The script then builds the package from that tag with <code>./build.sh package</code> and uploads <code>dist/*</code> with <code>uv publish</code>.</p>
-</li>
-</ol>
-<p><code>publish.sh</code> stops if <code>HEAD</code> carries no <code>vX.Y.Z</code> tag afterwards; <code>gitnextver</code> only tags when there is something to commit.</p>
-<p>The older gated release helper, <code>scripts/release.py</code>, is still in the repository. It runs the tests, builds in a disposable copy, verifies archive contents and supports <code>--dry-run</code>, <code>--resume vX.Y.Z</code> and <code>--bump</code>. Run it with <code>uv run --no-project --script scripts/release.py --dry-run</code>. See <code>RELEASING.md</code>.</p>
+<p>Run <code>./test.sh</code> and push the intended commit to the default branch. With an authenticated GitHub CLI, run <code>./publish.sh</code> for the next patch or pass an explicit tag such as <code>./publish.sh v1.4.0</code>.</p>
+<p>The Release workflow creates the requested tag if needed, builds the wheel and source archive from it, and attaches both to the GitHub release. Its <code>pypi</code> job uploads those artifacts through PyPI Trusted Publishing. A version tag pushed directly also starts this workflow.</p>
+<p>For a local preview, run <code>uv run --no-project --script scripts/release.py --dry-run</code>. The helper tests the working tree and builds tagged artifacts in a disposable copy. <a href="https://github.com/vexyart/vexy-paraltext/blob/main/RELEASING.md">Release instructions</a></p>
 
 
 

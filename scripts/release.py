@@ -172,15 +172,18 @@ def build(root: Path, out: Path, kind: str, tag: str) -> None:
     run(root, "uv", "build", "--no-sources", "--out-dir", str(out))
 
 
-def push(root: Path, remote: str, branch: str, tag: str) -> None:
-    run(
+def push(root: Path, remote: str, branch: str, tag: str, repo: str | None = None) -> None:
+    """Push and verify the refs, dispatching a retry when a Python tag already exists."""
+    result = run(
         root,
         "git",
         "push",
+        "--porcelain",
         "--atomic",
         remote,
         f"HEAD:refs/heads/{branch}",
         f"refs/tags/{tag}",
+        capture=True,
     )
     expected = run(root, "git", "rev-parse", "HEAD", capture=True)
     refs = run(
@@ -195,7 +198,11 @@ def push(root: Path, remote: str, branch: str, tag: str) -> None:
     found = {line.split()[1]: line.split()[0] for line in refs}
     actual_tag = found.get(f"refs/tags/{tag}^{{}}", found.get(f"refs/tags/{tag}"))
     if found.get(f"refs/heads/{branch}") != expected or actual_tag != expected:
-        raise ValueError("Remote branch/tag verification failed; nothing uploaded")
+        raise ValueError("Remote branch/tag verification failed; check the remote refs and release run")
+    if repo is not None:
+        if any(line.startswith(f"=\trefs/tags/{tag}:refs/tags/{tag}\t") for line in result.splitlines()):
+            run(root, "gh", "workflow", "run", "release.yml", "--repo", repo, "-f", f"tag={tag}")
+        print(f"Follow the Release workflow on GitHub for the PyPI result for {tag}.")
 
 
 def upload(root: Path, paths: list[Path], kind: str, tag: str, remote: str) -> None:
@@ -257,10 +264,6 @@ def upload(root: Path, paths: list[Path], kind: str, tag: str, remote: str) -> N
                 if error.code != 404:
                     raise
                 run(root, "cargo", "publish", "-p", crate, "--locked")
-    distributions = [
-        str(p) for p in paths if p.suffix == ".whl" or p.name.endswith(".tar.gz")
-    ]
-    run(root, "uv", "publish", *distributions)
 
 
 def main() -> None:
@@ -295,7 +298,13 @@ def main() -> None:
     ):
         raise ValueError("--resume requires a clean checkout at the exact release tag")
     branch = run(root, "git", "symbolic-ref", "--short", "HEAD", capture=True)
+    repo = None
     if not args.dry_run:
+        if kind == "python":
+            if os.environ.get("PUBLISH_SKIP_UPLOAD") == "1":
+                raise ValueError("Pushing a Python release tag triggers PyPI publishing. Use --dry-run to preview.")
+            repo = run(root, "git", "remote", "get-url", "--push", args.remote, capture=True)
+            run(root, "gh", "workflow", "view", "release.yml", "--repo", repo, capture=True)
         run(root, "git", "fetch", "--tags", args.remote)
         remote_branch = run(
             root, "git", "ls-remote", "--heads", args.remote, branch, capture=True
@@ -352,8 +361,9 @@ def main() -> None:
                 raise ValueError(
                     f"Build changed tracked files; inspect changes before --resume {tag}"
                 )
-            push(root, args.remote, branch, tag)
-            upload(root, paths, kind, tag, args.remote)
+            push(root, args.remote, branch, tag, repo)
+            if repo is None:
+                upload(root, paths, kind, tag, args.remote)
         print(f"Verified {tag}: {destination}")
 
 

@@ -45,7 +45,7 @@ Each stage reuses the markdown next to the sources and the vectors in `paraltext
 
 ## Which embedding model
 
-Measured on whole books (King 15 editions, McLuhan 13, Manguel 10, Lakoff 6; details in `WORK.md` and `llm-embed/JINA-VS-GEMMA-VS-GRANITE.md`):
+Measured on whole books (King 15 editions, McLuhan 13, Manguel 10, Lakoff 6; details in the [benchmark log](https://github.com/vexyart/vexy-paraltext/blob/0be98ce4654a150251f4fc14154c1c943427f655/WORK.md) and `llm-embed/JINA-VS-GEMMA-VS-GRANITE.md`):
 
 | | jina (default) | gemma | granite |
 |---|---|---|---|
@@ -56,7 +56,7 @@ Where two models link the same sentence they pick the same translation 93-100% o
 
 ## Results on the collection
 
-37 of 40 books in `ebook-font-l10n/` produce a TMX, 131k translation units in total (normalize stage off). The three without one are single editions or single trilingual volumes. Per-book table in `WORK.md`.
+The collection run with normalization off produced 37 TMX files. A later audit counted 131,295 translation units. [Per-book results](https://github.com/vexyart/vexy-paraltext/blob/0be98ce4654a150251f4fc14154c1c943427f655/WORK.md#batch-run-over-the-collection-2026-09-10)
 
 ## Configure
 
@@ -87,9 +87,9 @@ uv run scripts/compare_models.py BOOK 2000                        # jina vs gemm
 ./build.sh            # docs (src_docs/md -> docs/) and package (dist/), twine-checked
 ./build.sh docs       # strict documentation build from src_docs/mkdocs.yml into docs/
 ./build.sh package    # package only
-./publish.sh          # gitnextver commits, tags vX.Y.Z and pushes; then build and uv publish
+./publish.sh          # dispatch the next patch release from the remote default branch
 ```
 
 The documentation uses the fly-january 0.2.1 theme with company chrome disabled.
 
-`publish.sh` includes **all non-ignored working-tree changes** in the release commit; review `git status` first. See [RELEASING.md](RELEASING.md) for credentials, the gated `scripts/release.py` helper and private-data exclusions.
+Push the release changes before running `./publish.sh`. GitHub Actions builds the tagged wheel and source archive and uploads them to PyPI through Trusted Publishing. [Release instructions](RELEASING.md)
