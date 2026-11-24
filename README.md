@@ -90,6 +90,6 @@ uv run scripts/compare_models.py BOOK 2000                        # jina vs gemm
 ./publish.sh          # gitnextver commits, tags vX.Y.Z and pushes; then build and uv publish
 ```
 
-The documentation uses the fly-january 0.1.1 theme with company chrome disabled.
+The documentation uses the fly-january 0.2.1 theme with company chrome disabled.
 
 `publish.sh` includes **all non-ignored working-tree changes** in the release commit; review `git status` first. See [RELEASING.md](RELEASING.md) for credentials, the gated `scripts/release.py` helper and private-data exclusions.

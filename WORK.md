@@ -300,6 +300,6 @@ passed; nine existing sibling preview artifacts passed the stronger checks.
 
 ## 2026-11-24 — documentation theme
 
-- Built the tracked site with fly-january 0.1.1 and `chrome: none`. The home heading is now “Paraltext” and retains its original fragment link.
+- Built the tracked site with fly-january 0.2.1 and `chrome: none`. The home heading is now “Paraltext” and retains its original fragment link.
 - `./build.sh docs` passed in strict mode with zero warnings. All 12 HTML pages load Fly assets, use the stock MaterialX favicon and have unbranded navigation. Search contains 79 records across 11 content pages. The topic index has five tag groups.
 - `./test.sh` passed with 113 tests, 93.36% coverage and clean Ruff and ty checks. A clean test environment also needed `uv sync --no-sources --group test --group lint --group ocr` for two OCR tests. PyMuPDF emitted one `fitz` deprecation warning.

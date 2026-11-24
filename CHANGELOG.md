@@ -6,7 +6,7 @@ this_file: CHANGELOG.md
 
 ## Unreleased
 
-- Site now uses the fly-january 0.1.1 theme (chrome: none).
+- Site now uses the fly-january 0.2.1 theme (chrome: none).
 - Issue 301 (in progress): delegate embedding inference to the local uubed library;
   configure local/API backends and model-aware dimensions; store int8/int4/binary
   sentence vectors with configuration-sensitive cache keys. Keep joint centering

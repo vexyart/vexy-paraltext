@@ -33,4 +33,4 @@ because this checkout is linked from the workspace; update it after relocation.
 
 ## Release tools
 
-uv runs isolated build tools; gitnextver 1.0.1 calculates the next semantic tag; tomlkit preserves Cargo formatting during version synchronization; Hatch VCS generates Python versions; Maturin builds the native Python distribution; Cargo packages/verifies Rust crates. ProperDocs builds the documentation with fly-january 0.1.1 in the isolated `uvx` environment defined by `src_docs/build.sh`. These are development/release tools, not new runtime dependencies.
+uv runs isolated build tools; gitnextver 1.0.1 calculates the next semantic tag; tomlkit preserves Cargo formatting during version synchronization; Hatch VCS generates Python versions; Maturin builds the native Python distribution; Cargo packages/verifies Rust crates. ProperDocs builds the documentation with fly-january 0.2.1 in the isolated `uvx` environment defined by `src_docs/build.sh`. These are development/release tools, not new runtime dependencies.
