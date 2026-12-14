@@ -44,12 +44,12 @@ Sentences with no counterpart in any other edition are dropped. Units are never 
 
 ## The four stages
 
-| stage | command | input | output |
-|---|---|---|---|
-| 1. Convert | `convert` | PDF, EPUB or DjVu | `<lang>/<stem>.md` |
-| 2. Normalize | `normalize` | `<stem>.md` | `<lang>/<stem>.norm.md` |
-| 3. Embed | `embed` | sentences of each edition | vectors in `paraltext-cache/` |
-| 4. Align | `align` | vectors of all editions | `<book>.tmx` |
+| stage        | command     | input                     | output                        |
+| ------------ | ----------- | ------------------------- | ----------------------------- |
+| 1. Convert   | `convert`   | PDF, EPUB or DjVu         | `<lang>/<stem>.md`            |
+| 2. Normalize | `normalize` | `<stem>.md`               | `<lang>/<stem>.norm.md`       |
+| 3. Embed     | `embed`     | sentences of each edition | vectors in `paraltext-cache/` |
+| 4. Align     | `align`     | vectors of all editions   | `<book>.tmx`                  |
 
 `run` chains all four. Each stage reuses what the previous run left on disk, so a second run only redoes work whose inputs changed. See [How it works](how-it-works.md) for what happens inside each stage.
 

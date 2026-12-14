@@ -16,13 +16,13 @@ The file uses UTF-8, one translation unit per line, and no indentation, so it st
 </tmx>
 ```
 
-| element | content |
-|---|---|
-| `header/@srclang` | The pivot language. |
-| `header/@segtype` | Always `sentence`. |
-| `tu` | One aligned pivot span and its counterparts. |
-| `tuv/@xml:lang` | The edition's folder name, for example `en`, `de` or `zh-hant`. |
-| `seg` | Plain text. |
+| element           | content                                                         |
+| ----------------- | --------------------------------------------------------------- |
+| `header/@srclang` | The pivot language.                                             |
+| `header/@segtype` | Always `sentence`.                                              |
+| `tu`              | One aligned pivot span and its counterparts.                    |
+| `tuv/@xml:lang`   | The edition's folder name, for example `en`, `de` or `zh-hant`. |
+| `seg`             | Plain text.                                                     |
 
 The pivot `tuv` comes first in each unit. The others follow in the order of the edition folders.
 

@@ -53,9 +53,7 @@ def public_files(root: Path) -> list[str]:
         if not path.is_symlink():
             continue
         target = path.resolve()
-        if not target.is_relative_to(root.resolve()) or private_path(
-            str(target.relative_to(root.resolve()))
-        ):
+        if not target.is_relative_to(root.resolve()) or private_path(str(target.relative_to(root.resolve()))):
             forbidden.append(name)
     if forbidden:
         raise ValueError(f"Untrack private files before releasing: {forbidden}")
@@ -63,10 +61,7 @@ def public_files(root: Path) -> list[str]:
 
 
 def fingerprint(root: Path) -> dict[str, str]:
-    return {
-        name: hashlib.sha256((root / name).read_bytes()).hexdigest()
-        for name in public_files(root)
-    }
+    return {name: hashlib.sha256((root / name).read_bytes()).hexdigest() for name in public_files(root)}
 
 
 def snapshot(source: Path, target: Path) -> None:
@@ -82,9 +77,7 @@ def snapshot(source: Path, target: Path) -> None:
             path.unlink()
     for name in files:
         original, copied = source / name, target / name
-        if original.is_symlink() and not original.resolve().is_relative_to(
-            source.resolve()
-        ):
+        if original.is_symlink() and not original.resolve().is_relative_to(source.resolve()):
             raise ValueError(f"External symlink cannot be released: {name}")
         copied.parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(original, copied, follow_symlinks=False)
@@ -230,9 +223,7 @@ def upload(root: Path, paths: list[Path], kind: str, tag: str, remote: str) -> N
                 str(Path(temporary) / "site"),
             )
         expected = run(root, "git", "rev-parse", "gh-pages", capture=True)
-        actual = run(
-            root, "git", "ls-remote", remote, "refs/heads/gh-pages", capture=True
-        )
+        actual = run(root, "git", "ls-remote", remote, "refs/heads/gh-pages", capture=True)
         if not actual or actual.split()[0] != expected:
             raise ValueError("Published site branch verification failed")
         return
@@ -250,16 +241,9 @@ def upload(root: Path, paths: list[Path], kind: str, tag: str, remote: str) -> N
                     published = json.load(response)
                 import hashlib
 
-                artifact = next(
-                    p for p in paths if p.name == f"{crate}-{tag[1:]}.crate"
-                )
-                if (
-                    published["version"]["checksum"]
-                    != hashlib.sha256(artifact.read_bytes()).hexdigest()
-                ):
-                    raise ValueError(
-                        f"Published crate differs: {crate}; use a new version"
-                    )
+                artifact = next(p for p in paths if p.name == f"{crate}-{tag[1:]}.crate")
+                if published["version"]["checksum"] != hashlib.sha256(artifact.read_bytes()).hexdigest():
+                    raise ValueError(f"Published crate differs: {crate}; use a new version")
             except HTTPError as error:
                 if error.code != 404:
                     raise
@@ -284,17 +268,13 @@ def main() -> None:
     root = Path.cwd().resolve()
     config = json.loads((root / "release.json").read_text())
     kind = config["kind"]
-    if (
-        Path(run(root, "git", "rev-parse", "--show-toplevel", capture=True)).resolve()
-        != root
-    ):
+    if Path(run(root, "git", "rev-parse", "--show-toplevel", capture=True)).resolve() != root:
         raise ValueError("Run publish.sh at its repository root")
     public_files(root)
     if args.resume and (
         not re.fullmatch(r"v\d+\.\d+\.\d+", args.resume)
         or run(root, "git", "status", "--porcelain", capture=True)
-        or run(root, "git", "rev-parse", f"{args.resume}^{{commit}}", capture=True)
-        != run(root, "git", "rev-parse", "HEAD", capture=True)
+        or run(root, "git", "rev-parse", f"{args.resume}^{{commit}}", capture=True) != run(root, "git", "rev-parse", "HEAD", capture=True)
     ):
         raise ValueError("--resume requires a clean checkout at the exact release tag")
     branch = run(root, "git", "symbolic-ref", "--short", "HEAD", capture=True)
@@ -306,9 +286,7 @@ def main() -> None:
             repo = run(root, "git", "remote", "get-url", "--push", args.remote, capture=True)
             run(root, "gh", "workflow", "view", "release.yml", "--repo", repo, capture=True)
         run(root, "git", "fetch", "--tags", args.remote)
-        remote_branch = run(
-            root, "git", "ls-remote", "--heads", args.remote, branch, capture=True
-        )
+        remote_branch = run(root, "git", "ls-remote", "--heads", args.remote, branch, capture=True)
         if remote_branch:
             run(
                 root,
@@ -320,8 +298,7 @@ def main() -> None:
             )
     if not args.resume and (released := released_at_head(root)):
         print(
-            f"{config['name']}: nothing to release; {released} already tags HEAD "
-            f"(use --resume {released} to retry its upload)",
+            f"{config['name']}: nothing to release; {released} already tags HEAD (use --resume {released} to retry its upload)",
             flush=True,
         )
         return
@@ -333,9 +310,7 @@ def main() -> None:
     tested_source = fingerprint(root)
     run(root, "bash", "test.sh")
     if fingerprint(root) != tested_source:
-        raise ValueError(
-            "Source changed during tests; rerun against the finished changes"
-        )
+        raise ValueError("Source changed during tests; rerun against the finished changes")
     with tempfile.TemporaryDirectory(prefix="uubed-release-") as temporary:
         checkout = root
         if args.dry_run:
@@ -358,9 +333,7 @@ def main() -> None:
         if not args.dry_run:
             public_files(root)
             if run(root, "git", "status", "--porcelain", capture=True):
-                raise ValueError(
-                    f"Build changed tracked files; inspect changes before --resume {tag}"
-                )
+                raise ValueError(f"Build changed tracked files; inspect changes before --resume {tag}")
             push(root, args.remote, branch, tag, repo)
             if repo is None:
                 upload(root, paths, kind, tag, args.remote)

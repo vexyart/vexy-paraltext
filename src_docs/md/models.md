@@ -2,11 +2,11 @@
 
 The aligner compares sentences by their embedding vectors, so the embedding model decides how many translations are found. Three local GGUF models are configured out of the box. All three run through llama.cpp, with Metal on Apple Silicon.
 
-| profile | model | prompt prefix | weights licence |
-|---|---|---|---|
-| `jina` (default) | jina-embeddings-v5-text-nano, text-matching, Q8_0 | `Query: ` | CC BY-NC |
-| `gemma` | EmbeddingGemma 300M, Q8_0 | `task: sentence similarity \| query: ` | see the model card |
-| `granite` | granite-embedding-311m-multilingual-r2, Q8_0 | none | Apache 2.0 |
+| profile          | model                                             | prompt prefix                          | weights licence    |
+| ---------------- | ------------------------------------------------- | -------------------------------------- | ------------------ |
+| `jina` (default) | jina-embeddings-v5-text-nano, text-matching, Q8_0 | `Query: `                              | CC BY-NC           |
+| `gemma`          | EmbeddingGemma 300M, Q8_0                         | `task: sentence similarity \| query: ` | see the model card |
+| `granite`        | granite-embedding-311m-multilingual-r2, Q8_0      | none                                   | Apache 2.0         |
 
 Select a model per call with `--model`, or set `[embed] model` in `paraltext.toml`. Point each profile at the file on your disk with `[embed.models.<name>] path` (see [Configuration](configuration.md#embedmodelsname)).
 
@@ -14,10 +14,10 @@ Select a model per call with `--model`, or set `[embed] model` in `paraltext.tom
 
 The models were compared on whole books from a private collection of translated books: Stephen King's *On Writing* (15 editions), Marshall McLuhan's *Understanding Media* (13), Alberto Manguel's *A History of Reading* (10) and Lakoff and Johnson's *Metaphors We Live By* (6). All runs used English as pivot, threshold 1.05 and centred vectors.
 
-| | `jina` | `gemma` | `granite` |
-|---|---|---|---|
-| Strengths | Most units that span all editions; never collapses on a language; fastest. | 2-8% more pairs on major Western languages and Chinese. | Most even across languages; best on Czech, Hungarian and Lithuanian; permissive licence. |
-| Weaknesses | Non-commercial licence on the weights. | Lithuanian yield of 32-42%; weak on Hungarian. | About 7% fewer pairs overall; slowest. |
+|            | `jina`                                                                     | `gemma`                                                 | `granite`                                                                                |
+| ---------- | -------------------------------------------------------------------------- | ------------------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Strengths  | Most units that span all editions; never collapses on a language; fastest. | 2-8% more pairs on major Western languages and Chinese. | Most even across languages; best on Czech, Hungarian and Lithuanian; permissive licence. |
+| Weaknesses | Non-commercial licence on the weights.                                     | Lithuanian yield of 32-42%; weak on Hungarian.          | About 7% fewer pairs overall; slowest.                                                   |
 
 Where two models link the same pivot sentence, they pick the same translation 93-100% of the time. The choice of model mostly changes how many sentences are found, not which translation is picked.
 
@@ -29,22 +29,22 @@ Rules of thumb:
 
 ### King, 15 editions
 
-| | `jina` | `gemma` | `granite` |
-|---|---|---|---|
-| links over 14 target languages | 41,625 | 41,274 | 38,901 |
-| best on | da, ro, sv | de, es, it, pl, pt, ru, tr, zh | cs, hu, lt |
-| units in all 15 editions | 176 | 98 | 127 |
-| units in 10 or more editions | 2,362 | 2,348 | 2,064 |
-| embedding 127k texts | 559 s | 608 s | 701 s |
+|                                | `jina`     | `gemma`                        | `granite`  |
+| ------------------------------ | ---------- | ------------------------------ | ---------- |
+| links over 14 target languages | 41,625     | 41,274                         | 38,901     |
+| best on                        | da, ro, sv | de, es, it, pl, pt, ru, tr, zh | cs, hu, lt |
+| units in all 15 editions       | 176        | 98                             | 127        |
+| units in 10 or more editions   | 2,362      | 2,348                          | 2,064      |
+| embedding 127k texts           | 559 s      | 608 s                          | 701 s      |
 
 ### McLuhan, 13 editions
 
-| | `jina` | `gemma` | `granite` |
-|---|---|---|---|
-| links over 12 target languages | 54,349 | 55,128 | 51,994 |
-| Lithuanian yield | 53% | 42% | 56% |
-| units in all 13 editions | 422 | 325 | 346 |
-| units in 10 or more editions | 2,971 | 3,120 | 2,652 |
+|                                | `jina` | `gemma` | `granite` |
+| ------------------------------ | ------ | ------- | --------- |
+| links over 12 target languages | 54,349 | 55,128  | 51,994    |
+| Lithuanian yield               | 53%    | 42%     | 56%       |
+| units in all 13 editions       | 422    | 325     | 346       |
+| units in 10 or more editions   | 2,971  | 3,120   | 2,652     |
 
 The pattern repeats: `gemma` edges the totals through the large languages, `jina` holds every language and wins the all-edition units by 20-30%.
 

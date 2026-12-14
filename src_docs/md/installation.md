@@ -56,29 +56,29 @@ uv tool install "vexy-paraltext[mlx]" # standalone tool
 
 1. Install `markit` for PDFs with a text layer:
 
-    ```bash
-    npm install -g @shiftlabs/markit
-    ```
+   ```bash
+   npm install -g @shiftlabs/markit
+   ```
 
-2. Install `djvulibre` if you have DjVu editions:
+1. Install `djvulibre` if you have DjVu editions:
 
-    ```bash
-    brew install djvulibre
-    ```
+   ```bash
+   brew install djvulibre
+   ```
 
-3. Install `docling` if you have scanned PDFs, scanned DjVu files or image-only EPUBs. In a source checkout, use the `ocr` dependency group:
+1. Install `docling` if you have scanned PDFs, scanned DjVu files or image-only EPUBs. In a source checkout, use the `ocr` dependency group:
 
-    ```bash
-    uv sync --group ocr
-    ```
+   ```bash
+   uv sync --group ocr
+   ```
 
-    For a standalone tool install, add it to the tool environment:
+   For a standalone tool install, add it to the tool environment:
 
-    ```bash
-    uv tool install vexy-paraltext --with docling
-    ```
+   ```bash
+   uv tool install vexy-paraltext --with docling
+   ```
 
-    `vexy-paraltext` runs docling in a child process with the same Python interpreter, so docling must be importable from the environment that runs the tool.
+   `vexy-paraltext` runs docling in a child process with the same Python interpreter, so docling must be importable from the environment that runs the tool.
 
 When a converter is missing, the conversion of that edition fails with a message that names the install command. Other editions still convert.
 
@@ -87,8 +87,8 @@ When a converter is missing, the conversion of that edition fails with a message
 EPUBs are converted by an external script, `epub2md.py`. The tool looks for it in this order:
 
 1. The `VEXY_EPUB2MD` environment variable.
-2. The `[convert] epub2md` key in `paraltext.toml`.
-3. The default path `~/bin/epub2md.py`.
+1. The `[convert] epub2md` key in `paraltext.toml`.
+1. The default path `~/bin/epub2md.py`.
 
 The script is run as `uv run -s <script> <epub> --output_dir <dir> --merge --force`, so `uv` must be on `PATH`.
 

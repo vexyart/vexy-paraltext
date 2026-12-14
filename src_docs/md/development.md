@@ -19,8 +19,8 @@ Dependency groups: `test` (pytest, pytest-cov), `lint` (ruff, ty) and `ocr` (doc
 `test.sh` creates `.venv` with the `test` and `lint` groups if needed, installs the package in editable mode, and runs, in order:
 
 1. `pytest`, with a coverage floor of 80% (`--cov-fail-under=80`).
-2. `ruff check src tests`.
-3. `ty check src`.
+1. `ruff check src tests`.
+1. `ty check src`.
 
 The tests build synthetic books in temporary folders and use a stub embedder, so they need no GGUF model, no converter and no chat server. The two OCR tests in `tests/test_convert.py` need docling importable; install the `ocr` group to run them.
 
@@ -43,19 +43,19 @@ uv run scripts/compare_models.py BOOK 2000                        # jina vs gemm
 
 ## Code layout
 
-| module | role |
-|---|---|
-| `cli.py` | The `Cli` class that Fire turns into commands. |
-| `config.py` | Dataclasses for `paraltext.toml` and the config file search. |
-| `pipeline.py` | `Book`, the four stages and `run_all`. |
-| `convert.py` | PDF, EPUB and DjVu to markdown. |
-| `ocr.py` | docling OCR, run as a child process. |
-| `normalize.py` | Chunking and the chat-completion client. |
-| `segment.py` | Markdown clean-up and sentence splitting. |
-| `embed.py` | Adapter to the `uubed` embedding engine. |
-| `cache.py` | diskcache stores for normalized chunks and vectors. |
-| `align.py` | Centring, margin mining, overlap resolution, order filter, gap filling. |
-| `tmx.py` | TMX writer. |
+| module         | role                                                                    |
+| -------------- | ----------------------------------------------------------------------- |
+| `cli.py`       | The `Cli` class that Fire turns into commands.                          |
+| `config.py`    | Dataclasses for `paraltext.toml` and the config file search.            |
+| `pipeline.py`  | `Book`, the four stages and `run_all`.                                  |
+| `convert.py`   | PDF, EPUB and DjVu to markdown.                                         |
+| `ocr.py`       | docling OCR, run as a child process.                                    |
+| `normalize.py` | Chunking and the chat-completion client.                                |
+| `segment.py`   | Markdown clean-up and sentence splitting.                               |
+| `embed.py`     | Adapter to the `uubed` embedding engine.                                |
+| `cache.py`     | diskcache stores for normalized chunks and vectors.                     |
+| `align.py`     | Centring, margin mining, overlap resolution, order filter, gap filling. |
+| `tmx.py`       | TMX writer.                                                             |
 
 ## Versions
 

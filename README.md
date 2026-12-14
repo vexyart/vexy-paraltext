@@ -47,10 +47,10 @@ Each stage reuses the markdown next to the sources and the vectors in `paraltext
 
 Measured on whole books (King 15 editions, McLuhan 13, Manguel 10, Lakoff 6; details in the [benchmark log](https://github.com/vexyart/vexy-paraltext/blob/0be98ce4654a150251f4fc14154c1c943427f655/WORK.md) and `llm-embed/JINA-VS-GEMMA-VS-GRANITE.md`):
 
-| | jina (default) | gemma | granite |
-|---|---|---|---|
+|           | jina (default)                                                  | gemma                                                  | granite                                                  |
+| --------- | --------------------------------------------------------------- | ------------------------------------------------------ | -------------------------------------------------------- |
 | strengths | most all-language units, never collapses on a language, fastest | 2-8% more pairs on major Western languages and Chinese | most even across languages, Apache 2.0, best on cs/hu/lt |
-| weakness | CC BY-NC weights | Lithuanian at 32-42% yield, Hungarian weak | 7% fewer pairs overall, slowest |
+| weakness  | CC BY-NC weights                                                | Lithuanian at 32-42% yield, Hungarian weak             | 7% fewer pairs overall, slowest                          |
 
 Where two models link the same sentence they pick the same translation 93-100% of the time, so the choice only moves recall. Vectors are mean-centred before mining; without that Granite finds almost nothing and the other two lose 4-12%.
 
@@ -65,11 +65,11 @@ Copy `paraltext.example.toml` to `paraltext.toml` in the book folder, the workin
 ## How it works
 
 1. **Convert** (editions in parallel, OCR one at a time in a child process): `markit` for PDFs with a text layer (2 s per 470-page book, PyMuPDF fallback when markit rejects or truncates the text), `docling` OCR for scans and for image-only EPUBs (page images stacked into a PDF), `epub2md.py` for EPUB, `djvutxt` for DjVu (rendered with `ddjvu` and OCRed when there is no text layer). Cyrillic text layers stored as cp1251 bytes are recoded.
-2. **Normalize** (chunks in parallel, diskcache): a local LLM through LM Studio's OpenAI-compatible API rewrites each ~3000-char chunk into plain paragraphs of plain sentences: broken words joined, letter-spaced headings and ALL CAPS turned into sentence case, page furniture and markdown dropped.
-3. **Segment**: strip leftover markup, rejoin hyphenated line breaks, split with `pysbd` (regex fallback for languages it lacks), drop repeats and digit-heavy lines.
-4. **Embed**: every sentence plus every adjacent pair (so 2-1 and 1-2 alignments are possible); vectors cached per sentence in diskcache so re-runs only embed new text.
-5. **Align** (target languages in parallel): vectors are mean-centred (a compressed space such as Granite's otherwise never clears the margin), then margin-based mining (mutual nearest neighbours scored against their k-NN neighbourhood), overlapping spans resolved by score, a longest-increasing-subsequence pass keeps only links in book order, then lone sentences between two links are paired if similar enough.
-6. **Write**: one `<tu>` per line, no padding, `xml:lang` per `<tuv>`. XML 1.0-forbidden characters are removed from text and metadata; XML markup and attribute values are escaped.
+1. **Normalize** (chunks in parallel, diskcache): a local LLM through LM Studio's OpenAI-compatible API rewrites each ~3000-char chunk into plain paragraphs of plain sentences: broken words joined, letter-spaced headings and ALL CAPS turned into sentence case, page furniture and markdown dropped.
+1. **Segment**: strip leftover markup, rejoin hyphenated line breaks, split with `pysbd` (regex fallback for languages it lacks), drop repeats and digit-heavy lines.
+1. **Embed**: every sentence plus every adjacent pair (so 2-1 and 1-2 alignments are possible); vectors cached per sentence in diskcache so re-runs only embed new text.
+1. **Align** (target languages in parallel): vectors are mean-centred (a compressed space such as Granite's otherwise never clears the margin), then margin-based mining (mutual nearest neighbours scored against their k-NN neighbourhood), overlapping spans resolved by score, a longest-increasing-subsequence pass keeps only links in book order, then lone sentences between two links are paired if similar enough.
+1. **Write**: one `<tu>` per line, no padding, `xml:lang` per `<tuv>`. XML 1.0-forbidden characters are removed from text and metadata; XML markup and attribute values are escaped.
 
 ## Develop
 

@@ -46,11 +46,11 @@ A failed request is retried three times with 1, 2 and 4 seconds of back-off. An 
 **Segmentation** (`segment.py`) turns the markdown into sentences:
 
 1. Unescape HTML entities, drop soft hyphens, images, link targets and HTML tags.
-2. Rejoin words hyphenated across a line break.
-3. Reflow each paragraph onto one line and strip markdown marks (`*`, `_`, `` ` ``, `#`, `>`).
-4. Split with `pysbd` for languages it supports; other languages, such as `pt`, `tr`, `ro`, `cs`, `lt`, `hu` and `sv`, use a regex splitter.
-5. Keep sentences of 15 to 600 characters where at least half the characters are letters and at most 20% are digits.
-6. Drop sentences that occur more than twice in the edition: running heads and table-of-contents entries repeat, body sentences do not.
+1. Rejoin words hyphenated across a line break.
+1. Reflow each paragraph onto one line and strip markdown marks (`*`, `_`, `` ` ``, `#`, `>`).
+1. Split with `pysbd` for languages it supports; other languages, such as `pt`, `tr`, `ro`, `cs`, `lt`, `hu` and `sv`, use a regex splitter.
+1. Keep sentences of 15 to 600 characters where at least half the characters are letters and at most 20% are digits.
+1. Drop sentences that occur more than twice in the edition: running heads and table-of-contents entries repeat, body sentences do not.
 
 **Embedding** encodes every sentence and every pair of adjacent sentences. The pairs let one sentence in one edition match two in another. For a 3-sentence edition `[s0, s1, s2]` the tool embeds `s0`, `s1`, `s2`, `s0 s1` and `s1 s2`.
 
@@ -61,10 +61,10 @@ Vectors are looked up in the cache first; only missing texts go to the model. Ne
 Each non-pivot edition is aligned against the pivot, in parallel threads. For one pair of editions:
 
 1. **Centre.** With `center = true`, subtract the mean of all vectors of both editions and renormalize. Without this, a model with a compressed vector space, such as Granite, never clears the margin threshold.
-2. **Mine.** For every candidate, find its four nearest neighbours on the other side by cosine similarity. A pair is kept when each side is the other's nearest neighbour and its ratio margin reaches `threshold`. The margin is the pair's cosine divided by the average of both sides' mean similarity to their four neighbours.
-3. **Resolve overlaps.** Candidates are taken in descending score order; one that reuses a sentence already taken on either side is dropped.
-4. **Keep the book order.** A longest-increasing-subsequence pass keeps the largest set of links that increase on both sides. A translation keeps the source order, so links that jump backwards are dropped.
-5. **Fill gaps.** Where exactly one sentence on each side sits unaligned between two links, the two are paired if their cosine is at least `gap_min_cos`.
+1. **Mine.** For every candidate, find its four nearest neighbours on the other side by cosine similarity. A pair is kept when each side is the other's nearest neighbour and its ratio margin reaches `threshold`. The margin is the pair's cosine divided by the average of both sides' mean similarity to their four neighbours.
+1. **Resolve overlaps.** Candidates are taken in descending score order; one that reuses a sentence already taken on either side is dropped.
+1. **Keep the book order.** A longest-increasing-subsequence pass keeps the largest set of links that increase on both sides. A translation keeps the source order, so links that jump backwards are dropped.
+1. **Fill gaps.** Where exactly one sentence on each side sits unaligned between two links, the two are paired if their cosine is at least `gap_min_cos`.
 
 A link whose target text equals its source text, ignoring spaces, case and punctuation, is dropped. Bilingual editions often quote the original, and those quotes are not translations.
 

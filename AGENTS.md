@@ -21,11 +21,17 @@ Landmines you cannot see from the code. Prune a line once the root cause is fixe
 - Granite: `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mykor/granite-embedding-311m-multilingual-r2-GGUF/granite-embedding-311M-multilingual-r2-Q8_0.gguf` (no prefix, CLS pooling, GGUF context 8192 not 32k). Its raw space is compressed (random pairs cosine 0.80); mining only works with `[embed] center = true` (default). Never compare models with centering off.
 
 - Gemma: `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/mntcloud/embeddinggemma-300m-Q8_0-better-gguf/embeddinggemma-300M-Q8_0.gguf`
+
 - Jina: `/Volumes/Falstaff4T/RomeoData2/lmstudio/models/jinaai/jina-embeddings-v5-text-nano-text-matching/v5-nano-text-matching-Q8_0.gguf`
+
 - Both on an external volume; `Embedder._model` raises `FileNotFoundError` if missing.
+
 - llama.cpp encoder models abort with `GGML_ASSERT(n_ubatch >= n_tokens)` when a batch exceeds `n_ubatch`; `embed.py` budgets batches by token count (4096) and clips texts to 512 tokens. Keep that when touching batching.
+
 - Prefixes are load-bearing (measured in `llm-embed`): Jina text-matching needs `"Query: "` on both sides (similarity gap 0.46 without, 0.70 with). Gemma needs `"task: sentence similarity | query: "`. Gemma context is 2,048 tokens; fp16 is unsupported.
+
 - EmbeddingGemma GGUFs converted before mid-2026 lack the dense projection layers and return wrong vectors. The `mntcloud ... better-gguf` file above is the fixed one; do not swap in another Gemma GGUF without checking.
+
 - Jina nano weights are CC BY-NC; fine for this research use, not for shipping.
 
 ## LLM normalize stage (issue 103)

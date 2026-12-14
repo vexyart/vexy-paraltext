@@ -1,5 +1,6 @@
 # this_file: tests/test_portable_config.py
 """Default model locations must work outside the maintainer workstation."""
+
 from pathlib import Path
 
 from vexy_paraltext.config import EmbedConfig

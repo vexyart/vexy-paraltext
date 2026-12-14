@@ -55,7 +55,17 @@ class Cli:
         paths = pipeline.run_normalize(_book(book_dir, config, verbose), force=force)
         return "\n".join(str(p) for p in paths)
 
-    def embed(self, book_dir: str, model: str | None = None, limit: int | None = None, config: str | None = None, verbose: bool = False, backend: str | None = None, dimensions: int | None = None, precision: str | None = None) -> str:
+    def embed(
+        self,
+        book_dir: str,
+        model: str | None = None,
+        limit: int | None = None,
+        config: str | None = None,
+        verbose: bool = False,
+        backend: str | None = None,
+        dimensions: int | None = None,
+        precision: str | None = None,
+    ) -> str:
         """Stage 3: sentence embeddings into the disk cache (``model``: alias from config or a GGUF path declared in config)."""
         book = _book(book_dir, config, verbose)
         _embedding_options(book, model, backend, dimensions, precision)

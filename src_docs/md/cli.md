@@ -14,27 +14,27 @@ The command line is built with [Python Fire](https://github.com/google/python-fi
 Run `vexy-paraltext COMMAND --help` for the generated help of one command.
 
 !!! note "Generated help text"
-    Some docstrings behind the generated help predate the current layout. Where they differ from this page, this page follows the code: stage outputs are written next to the sources and into `paraltext-cache/`, not into `.paraltext/`, and `--min-langs` defaults to `2`, not to all editions.
+Some docstrings behind the generated help predate the current layout. Where they differ from this page, this page follows the code: stage outputs are written next to the sources and into `paraltext-cache/`, not into `.paraltext/`, and `--min-langs` defaults to `2`, not to all editions.
 
 ## Commands
 
-| command | does |
-|---|---|
-| `convert` | Stage 1: converts every edition to markdown. |
-| `normalize` | Stage 2: cleans the markdown with a local LLM. |
-| `embed` | Stage 3: computes sentence vectors into the cache. |
-| `align` | Stage 4: aligns sentences and writes the TMX. |
-| `run` | All four stages in order. |
-| `batch` | `run` on every book folder under a root folder. |
+| command     | does                                               |
+| ----------- | -------------------------------------------------- |
+| `convert`   | Stage 1: converts every edition to markdown.       |
+| `normalize` | Stage 2: cleans the markdown with a local LLM.     |
+| `embed`     | Stage 3: computes sentence vectors into the cache. |
+| `align`     | Stage 4: aligns sentences and writes the TMX.      |
+| `run`       | All four stages in order.                          |
+| `batch`     | `run` on every book folder under a root folder.    |
 
 `align` and `embed` read the output of earlier stages. If the markdown of an edition is missing, they fail with `run convert/normalize first`. `align` runs `embed` itself; vectors already in the cache are reused.
 
 ## Options shared by all commands
 
-| option | default | meaning |
-|---|---|---|
-| `--config PATH` | search order, see [Configuration](configuration.md) | Use this `paraltext.toml` instead of searching for one. |
-| `--verbose` | off | Log at debug level (`DEBUG` instead of `INFO`), to stderr. |
+| option          | default                                             | meaning                                                    |
+| --------------- | --------------------------------------------------- | ---------------------------------------------------------- |
+| `--config PATH` | search order, see [Configuration](configuration.md) | Use this `paraltext.toml` instead of searching for one.    |
+| `--verbose`     | off                                                 | Log at debug level (`DEBUG` instead of `INFO`), to stderr. |
 
 ## convert
 
@@ -64,13 +64,13 @@ vexy-paraltext embed BOOK_DIR [--model NAME] [--limit N]
 
 Splits each edition into sentences and embeds every sentence plus every pair of adjacent sentences. Vectors are stored in `<book>/paraltext-cache/cache/embeddings`. Prints one line per language: `en: 14439 sentences embedded`.
 
-| option | meaning |
-|---|---|
-| `--model NAME` | A model profile from the config (`jina`, `gemma`, `granite`, ...) or the path of a GGUF file that a profile declares. Default: `[embed] model`, which is `jina`. |
-| `--limit N` | Use only the first `N` sentences of each edition. For development. |
-| `--backend NAME` | Override the backend of the selected profile, for example `jina` to use the Jina API instead of the local GGUF. For the `jina` and `voyage` backends, the profile's prompt prefix is dropped. |
-| `--dimensions N` | Override `[embed] dimensions`. |
-| `--precision NAME` | Override `[embed] precision`: `float32`, `int8`, `int4` or `binary`. |
+| option             | meaning                                                                                                                                                                                       |
+| ------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `--model NAME`     | A model profile from the config (`jina`, `gemma`, `granite`, ...) or the path of a GGUF file that a profile declares. Default: `[embed] model`, which is `jina`.                              |
+| `--limit N`        | Use only the first `N` sentences of each edition. For development.                                                                                                                            |
+| `--backend NAME`   | Override the backend of the selected profile, for example `jina` to use the Jina API instead of the local GGUF. For the `jina` and `voyage` backends, the profile's prompt prefix is dropped. |
+| `--dimensions N`   | Override `[embed] dimensions`.                                                                                                                                                                |
+| `--precision NAME` | Override `[embed] precision`: `float32`, `int8`, `int4` or `binary`.                                                                                                                          |
 
 A GGUF path that no profile declares is rejected. Add a profile for it in `paraltext.toml` first (see [Configuration](configuration.md#embedmodelsname)).
 
@@ -85,13 +85,13 @@ vexy-paraltext align BOOK_DIR [--model NAME] [--pivot LANG] [--threshold X]
 
 Aligns every edition against the pivot and writes the TMX. Prints `<units> units -> <path>`.
 
-| option | default | meaning |
-|---|---|---|
-| `--pivot LANG` | `pivot` in config, else `en` if present, else the first edition | Source language of the alignment. |
-| `--threshold X` | `[embed] threshold` = `1.05` | Margin-score cutoff. Higher keeps fewer, cleaner pairs. |
-| `--min-langs N` | `min_langs` = `2` | Keep a unit when at least `N` editions align, the pivot included. |
-| `--limit N` | none | Use only the first `N` sentences of each edition. |
-| `--out PATH` | `<book_dir>/<book_dir name>.tmx` | Where to write the TMX. |
+| option          | default                                                         | meaning                                                           |
+| --------------- | --------------------------------------------------------------- | ----------------------------------------------------------------- |
+| `--pivot LANG`  | `pivot` in config, else `en` if present, else the first edition | Source language of the alignment.                                 |
+| `--threshold X` | `[embed] threshold` = `1.05`                                    | Margin-score cutoff. Higher keeps fewer, cleaner pairs.           |
+| `--min-langs N` | `min_langs` = `2`                                               | Keep a unit when at least `N` editions align, the pivot included. |
+| `--limit N`     | none                                                            | Use only the first `N` sentences of each edition.                 |
+| `--out PATH`    | `<book_dir>/<book_dir name>.tmx`                                | Where to write the TMX.                                           |
 
 `--model`, `--backend`, `--dimensions` and `--precision` work as for `embed`.
 

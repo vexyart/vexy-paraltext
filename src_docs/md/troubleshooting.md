@@ -22,14 +22,14 @@ An edition's `.md` or `.norm.md` file is missing. With normalize enabled, the st
 
 A failed edition is logged as `<book>/<lang>: <message>` and skipped; the other editions continue.
 
-| message | cause | fix |
-|---|---|---|
-| `markit not found; install with: npm install -g @shiftlabs/markit` | `markit` is not on `PATH`. | Install it. |
-| `djvutxt not found; install with: brew install djvulibre` | djvulibre is missing. | Install it. |
-| `scanned PDF needs docling: uv sync --group ocr` | A scan needs OCR and docling is not importable. | Install docling into the tool's environment. |
-| `epub2md.py not found at <path>; set VEXY_EPUB2MD` | The EPUB converter script is missing. | Set `VEXY_EPUB2MD` or `[convert] epub2md`. |
-| `<file>: EPUB has no usable text and only <n> page images` | The EPUB has neither text nor at least eight page images. | Use another edition. |
-| `OCR of <file> failed (exit <code>): ...` | docling crashed in its child process. | Retry; if it repeats, use another edition or convert it by hand (see below). |
+| message                                                            | cause                                                     | fix                                                                          |
+| ------------------------------------------------------------------ | --------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `markit not found; install with: npm install -g @shiftlabs/markit` | `markit` is not on `PATH`.                                | Install it.                                                                  |
+| `djvutxt not found; install with: brew install djvulibre`          | djvulibre is missing.                                     | Install it.                                                                  |
+| `scanned PDF needs docling: uv sync --group ocr`                   | A scan needs OCR and docling is not importable.           | Install docling into the tool's environment.                                 |
+| `epub2md.py not found at <path>; set VEXY_EPUB2MD`                 | The EPUB converter script is missing.                     | Set `VEXY_EPUB2MD` or `[convert] epub2md`.                                   |
+| `<file>: EPUB has no usable text and only <n> page images`         | The EPUB has neither text nor at least eight page images. | Use another edition.                                                         |
+| `OCR of <file> failed (exit <code>): ...`                          | docling crashed in its child process.                     | Retry; if it repeats, use another edition or convert it by hand (see below). |
 
 ### Converting an edition by hand
 
