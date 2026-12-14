@@ -865,26 +865,24 @@
 </code></pre></div>
 <h2 id="install-the-converters">Install the converters<a aria-label="Permanent link" class="headerlink" href="#install-the-converters" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Install <code>markit</code> for PDFs with a text layer:</p>
+<li>Install <code>markit</code> for PDFs with a text layer:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>npm<span class="w"> </span>install<span class="w"> </span>-g<span class="w"> </span>@shiftlabs/markit
 </code></pre></div>
-</li>
-<li>
-<p>Install <code>djvulibre</code> if you have DjVu editions:</p>
+<ol>
+<li>Install <code>djvulibre</code> if you have DjVu editions:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>brew<span class="w"> </span>install<span class="w"> </span>djvulibre
 </code></pre></div>
-</li>
-<li>
-<p>Install <code>docling</code> if you have scanned PDFs, scanned DjVu files or image-only EPUBs. In a source checkout, use the <code>ocr</code> dependency group:</p>
+<ol>
+<li>Install <code>docling</code> if you have scanned PDFs, scanned DjVu files or image-only EPUBs. In a source checkout, use the <code>ocr</code> dependency group:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>uv<span class="w"> </span>sync<span class="w"> </span>--group<span class="w"> </span>ocr
 </code></pre></div>
 <p>For a standalone tool install, add it to the tool environment:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-7-1" name="__codelineno-7-1" href="#__codelineno-7-1"></a>uv<span class="w"> </span>tool<span class="w"> </span>install<span class="w"> </span>vexy-paraltext<span class="w"> </span>--with<span class="w"> </span>docling
 </code></pre></div>
 <p><code>vexy-paraltext</code> runs docling in a child process with the same Python interpreter, so docling must be importable from the environment that runs the tool.</p>
-</li>
-</ol>
 <p>When a converter is missing, the conversion of that edition fails with a message that names the install command. Other editions still convert.</p>
 <h2 id="epub-converter">EPUB converter<a aria-label="Permanent link" class="headerlink" href="#epub-converter" title="Permanent link">&para;</a></h2>
 <p>EPUBs are converted by an external script, <code>epub2md.py</code>. The tool looks for it in this order:</p>

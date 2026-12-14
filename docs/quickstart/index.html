@@ -807,48 +807,44 @@
 </ul>
 <h2 id="build-the-tmx">Build the TMX<a aria-label="Permanent link" class="headerlink" href="#build-the-tmx" title="Permanent link">&para;</a></h2>
 <ol>
-<li>
-<p>Create a book folder with one subfolder per language. Use language codes as folder names:</p>
+<li>Create a book folder with one subfolder per language. Use language codes as folder names:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a>frutiger/
 <a id="__codelineno-0-2" name="__codelineno-0-2" href="#__codelineno-0-2"></a>  en/Typefaces.pdf
 <a id="__codelineno-0-3" name="__codelineno-0-3" href="#__codelineno-0-3"></a>  de/Schriften.pdf
 <a id="__codelineno-0-4" name="__codelineno-0-4" href="#__codelineno-0-4"></a>  fr/Caracteres.pdf
 </code></pre></div>
 <p>Put exactly one edition in each language folder. If a folder holds several, the tool uses the first in alphabetical order and logs a warning.</p>
-</li>
-<li>
-<p>Create <code>frutiger/paraltext.toml</code> that switches off the LLM stage:</p>
+<ol>
+<li>Create <code>frutiger/paraltext.toml</code> that switches off the LLM stage:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-1-1" name="__codelineno-1-1" href="#__codelineno-1-1"></a><span class="k">[normalize]</span>
 <a id="__codelineno-1-2" name="__codelineno-1-2" href="#__codelineno-1-2"></a><span class="n">enabled</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span>
 </code></pre></div>
-</li>
-<li>
-<p>Run all stages:</p>
+<ol>
+<li>Run all stages:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-2-1" name="__codelineno-2-1" href="#__codelineno-2-1"></a>vexy-paraltext<span class="w"> </span>run<span class="w"> </span>frutiger
 </code></pre></div>
 <p>The tool converts the three PDFs to <code>en/Typefaces.md</code>, <code>de/Schriften.md</code> and <code>fr/Caracteres.md</code>, splits them into sentences, embeds them, aligns German and French against English and writes the TMX. The last line of output names the result:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-3-1" name="__codelineno-3-1" href="#__codelineno-3-1"></a>&lt;number of units&gt; units -&gt; frutiger/frutiger.tmx
 </code></pre></div>
-</li>
-<li>
-<p>Open <code>frutiger/frutiger.tmx</code> in a CAT tool or a text editor. Each line between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code> is one translation unit.</p>
-</li>
+<ol>
+<li>Open <code>frutiger/frutiger.tmx</code> in a CAT tool or a text editor. Each line between <code>&lt;body&gt;</code> and <code>&lt;/body&gt;</code> is one translation unit.</li>
 </ol>
 <h2 id="try-settings-on-a-slice">Try settings on a slice<a aria-label="Permanent link" class="headerlink" href="#try-settings-on-a-slice" title="Permanent link">&para;</a></h2>
 <p>Alignment settings are easier to tune on the first part of a book. The vectors stay in the cache, so a second call only redoes the alignment.</p>
 <ol>
-<li>
-<p>Align the first 2000 sentences of each edition with a stricter threshold, into a separate file:</p>
+<li>Align the first 2000 sentences of each edition with a stricter threshold, into a separate file:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-4-1" name="__codelineno-4-1" href="#__codelineno-4-1"></a>vexy-paraltext<span class="w"> </span>align<span class="w"> </span>frutiger<span class="w"> </span>--limit<span class="w"> </span><span class="m">2000</span><span class="w"> </span>--threshold<span class="w"> </span><span class="m">1</span>.1<span class="w"> </span>--out<span class="w"> </span>/tmp/slice.tmx
 </code></pre></div>
-</li>
-<li>
-<p>Compare it with the default threshold:</p>
+<ol>
+<li>Compare it with the default threshold:</li>
+</ol>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-5-1" name="__codelineno-5-1" href="#__codelineno-5-1"></a>vexy-paraltext<span class="w"> </span>align<span class="w"> </span>frutiger<span class="w"> </span>--limit<span class="w"> </span><span class="m">2000</span><span class="w"> </span>--out<span class="w"> </span>/tmp/slice-default.tmx
 </code></pre></div>
 <p>A higher threshold gives fewer, cleaner pairs. On the Frutiger book, raising it from 1.05 to 1.1 roughly halved the number of units.</p>
-</li>
-</ol>
 <h2 id="process-a-whole-collection">Process a whole collection<a aria-label="Permanent link" class="headerlink" href="#process-a-whole-collection" title="Permanent link">&para;</a></h2>
 <p><code>batch</code> runs <code>run</code> on every book folder under a root folder:</p>
 <div class="highlight"><pre><span></span><code><a id="__codelineno-6-1" name="__codelineno-6-1" href="#__codelineno-6-1"></a>vexy-paraltext<span class="w"> </span>batch<span class="w"> </span>~/books
